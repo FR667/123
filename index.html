@@ -3,128 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>失控的數位迷宮</title>
+    <title>永遠點不到的按鈕</title>
     <style>
         body {
             margin: 0;
-            padding: 0;
-            background-color: #1a1a1a;
-            color: #fff;
-            font-family: 'Arial', sans-serif;
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
             height: 100vh;
-        }
-
-        #loading-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            z-index: 9999;
+            background-color: #f0f2f5;
+            font-family: sans-serif;
         }
 
-        #progress-bar {
-            width: 300px;
-            height: 20px;
-            background: #333;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        #progress {
-            width: 0%;
-            height: 100%;
-            background: #ff4757;
-            transition: width 0.3s;
-        }
-
-        #main-content {
-            text-align: center;
-        }
-
-        .runaway-btn {
-            padding: 15px 30px;
-            background: #2ed573;
+        #catch-me-btn {
+            position: absolute; /* Essential for moving */
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            background-color: #ff4757;
+            color: white;
             border: none;
+            border-radius: 50px;
             cursor: pointer;
-            position: relative;
-            font-size: 1.2rem;
-            transition: transform 0.2s;
+            transition: all 0.1s ease; /* Super fast response */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
-        #cursor-follower {
-            position: fixed;
-            pointer-events: none;
-            font-size: 2rem;
-            z-index: 10000;
-        }
+        h1 { color: #333; }
     </style>
 </head>
 <body>
 
-    <div id="loading-screen">
-        <h2>載入中...</h2>
-        <div id="progress-bar"><div id="progress"></div></div>
-        <p id="hint">移動滑鼠畫圓來解鎖最後 1%</p>
-    </div>
-
-    <div id="cursor-follower">🍦</div>
-
-    <div id="main-content">
-        <h1>歡迎來到失控的數位迷宮</h1>
-        <button class="runaway-btn" id="runaway">絕對不要點我</button>
-    </div>
+    <h1>試試看，點得到我嗎？</h1>
+    <button id="catch-me-btn">點我！</button>
 
     <script>
-        // 載入進度惡作劇
-        let progress = 0;
-        const progressEl = document.getElementById('progress');
-        const interval = setInterval(() => {
-            if (progress < 99) {
-                progress += 1;
-                progressEl.style.width = progress + '%';
-            } else {
-                clearInterval(interval);
-            }
-        }, 50);
+        const btn = document.getElementById('catch-me-btn');
 
-        // 滑鼠畫圓解鎖
-        let circleData = 0;
-        window.addEventListener('mousemove', (e) => {
-            // 滑鼠跟隨
-            const follower = document.getElementById('cursor-follower');
-            follower.style.left = e.clientX + 15 + 'px';
-            follower.style.top = e.clientY + 15 + 'px';
-
-            // 簡易畫圓檢測
-            circleData++;
-            if (circleData > 100 && progress === 99) {
-                progress = 100;
-                progressEl.style.width = '100%';
-                document.getElementById('loading-screen').style.display = 'none';
-            }
-        });
-
-        // 按鈕逃跑
-        const btn = document.getElementById('runaway');
         btn.addEventListener('mouseover', () => {
-            btn.style.left = Math.random() * 200 - 100 + 'px';
-            btn.style.top = Math.random() * 200 - 100 + 'px';
+            // Get viewport dimensions
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            // Calculate random positions
+            const newX = Math.random() * (windowWidth - btn.offsetWidth);
+            const newY = Math.random() * (windowHeight - btn.offsetHeight);
+
+            // Apply new position
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
         });
-        
+
+        // Add an extra layer of "cruelty" - if they somehow click it (e.g., fast mouse movement), 
+        // it moves away even faster or triggers a taunt.
         btn.addEventListener('click', () => {
-            alert('你竟然點到了！網站即將崩潰（倒轉）！');
-            document.body.style.transform = 'rotate(180deg)';
+            alert('作弊！你怎麼可能點得到！');
         });
     </script>
 </body>
