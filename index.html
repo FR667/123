@@ -3,103 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>終極逃脫按鈕</title>
+    <title>永遠點不到的按鈕</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
-        
         body {
             margin: 0;
             height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: radial-gradient(circle, #1a1a2e, #16213e);
-            font-family: 'Poppins', sans-serif;
-            overflow: hidden;
+            background-color: #f0f2f5;
+            font-family: sans-serif;
         }
 
-        #game-container {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-        }
-
-        #target-btn {
-            position: absolute;
-            /* 初始定位在畫面正中央 */
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            padding: 15px 35px;
-            font-size: 1.2rem;
-            background: linear-gradient(135deg, #ff4757, #ff6b81);
+        #catch-me-btn {
+            position: absolute; /* Essential for moving */
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            background-color: #ff4757;
             color: white;
             border: none;
-            border-radius: 30px;
+            border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.4);
-            transition: background 0.3s;
-            outline: none;
-            user-select: none;
-            white-space: nowrap;
+            transition: all 0.1s ease; /* Super fast response */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
-        #target-btn:hover {
-            background: linear-gradient(135deg, #ff6b81, #ff4757);
-        }
-
-        #message {
-            position: absolute;
-            top: 15%;
-            width: 100%;
-            text-align: center;
-            color: #e2e2e2;
-            pointer-events: none;
-        }
+        h1 { color: #333; }
     </style>
 </head>
 <body>
 
-    <div id="game-container">
-        <div id="message"><h1>你能追上這顆極速心臟嗎？</h1></div>
-        <button id="target-btn">點我！</button>
-    </div>
+    <h1>試試看，點得到我嗎？</h1>
+    <button id="catch-me-btn">點我！</button>
 
     <script>
-        const btn = document.getElementById('target-btn');
-        let currentScale = 1;
+        const btn = document.getElementById('catch-me-btn');
 
-        // 當滑鼠靠近時，瞬間瞬移到畫面的其他隨機位置
-        function moveButton(e) {
-            const rect = btn.getBoundingClientRect();
-            
-            // 計算安全範圍，避免按鈕超出螢幕
-            const padding = 50;
-            const maxX = window.innerWidth - rect.width - padding;
-            const maxY = window.innerHeight - rect.height - padding;
-            
-            const randomX = Math.max(padding, Math.random() * maxX);
-            const randomY = Math.max(padding, Math.random() * maxY);
+        btn.addEventListener('mouseover', () => {
+            // Get viewport dimensions
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
 
-            // 套用絕對座標與當前縮放比例
-            btn.style.left = randomX + 'px';
-            btn.style.top = randomY + 'px';
-            btn.style.transform = `scale(${currentScale})`;
+            // Calculate random positions
+            const newX = Math.random() * (windowWidth - btn.offsetWidth);
+            const newY = Math.random() * (windowHeight - btn.offsetHeight);
 
-            // 每次逃跑縮小一點點（極限縮放到 0.4）
-            if (currentScale > 0.4) {
-                currentScale -= 0.03;
-            }
-        }
+            // Apply new position
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
+        });
 
-        // 綁定滑鼠事件，只要碰到就閃
-        btn.addEventListener('pointerenter', moveButton);
-        btn.addEventListener('mouseover', moveButton);
-
-        // 點擊成功的慶祝
+        // Add an extra layer of "cruelty" - if they somehow click it (e.g., fast mouse movement), 
+        // it moves away even faster or triggers a taunt.
         btn.addEventListener('click', () => {
-            alert('太強了吧！竟然被你抓到了！');
-            location.reload();
+            alert('作弊！你怎麼可能點得到！');
         });
     </script>
 </body>
